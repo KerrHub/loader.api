@@ -212,13 +212,14 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .icon-btn,
     .menu-btn,
     .back-top {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--surface-2);
@@ -362,7 +363,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
+      min-height: 44px;
       padding: 0 18px;
       border-radius: 12px;
       border: 1px solid var(--accent);
@@ -481,7 +482,8 @@
     }
 
     .chip-btn {
-      padding: 7px 14px;
+      min-height: 40px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: var(--surface-2);
@@ -489,6 +491,9 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
 
@@ -696,6 +701,8 @@
       font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: 0.78rem;
       color: var(--ink);
+      max-width: 100%;
+      overflow-x: auto;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
@@ -999,8 +1006,41 @@
       .grid-3 {
         grid-template-columns: 1fr;
       }
+      .hero {
+        padding: 24px 0 18px;
+      }
       .hero-card {
-        padding: 28px 16px;
+        padding: 26px 16px;
+      }
+      .hero-card h1 {
+        font-size: clamp(2rem, 9vw, 2.8rem);
+        letter-spacing: 0.12em;
+      }
+      .search {
+        flex-direction: column;
+        gap: 8px;
+        padding: 8px;
+      }
+      .search button {
+        min-height: 44px;
+        width: 100%;
+      }
+      .stats-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .btn-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .btn-row .btn {
+        width: 100%;
+      }
+      .footer-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
       }
     }
   </style>
@@ -1029,7 +1069,7 @@
         </a>
         <a href="#featured">
           <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2.5 15 9 22 9.8 16.8 14.6 18.2 21.5 12 18 5.8 21.5 7.2 14.6 2 9.8 9 9 12 2.5"/></svg>
-          <span>Featured</span>
+          <span>Lodear</span>
         </a>
         <a href="#places">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
@@ -1059,11 +1099,6 @@
 
         <div class="ticker" aria-hidden="true">
           <div id="tickerTrack" class="ticker-track"></div>
-        </div>
-
-        <div class="hero-actions">
-          <a class="btn" href="#featured">KERR HUB</a>
-          <a class="btn secondary" href="#places">Browse Places</a>
         </div>
 
         <div class="search">
@@ -1217,7 +1252,7 @@
             version: "v1.0",
             tags: ["Murder Mystery 2", "MM2", "Working", "Loader", "Mobile", "PC"],
             searchTags: ["mm2", "murder mystery", "murder mystery 2", "kerr hub"],
-            detail: "Kerr Hub loader script for Murder Mystery 2.,",
+            detail: "Kerr Hub loader script for Murder Mystery 2.",
             code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/KerrHub/Api.loader/refs/heads/main/Api.lua"))()'
           }
         ]
@@ -1225,6 +1260,7 @@
       {
         id: "onetap",
         name: "One Tap",
+        placeId: "13625838047",
         scripts: [
           {
             name: "One Tap",
@@ -1242,6 +1278,7 @@
       {
         id: "drawme",
         name: "Draw Me!",
+        placeId: "16036169395",
         scripts: [
           {
             name: "Draw Me!",
@@ -1259,6 +1296,7 @@
       {
         id: "throwfood",
         name: "Throw Food For Animals",
+        placeId: "17368416288",
         scripts: [
           {
             name: "Throw Food For Animals",
@@ -1276,6 +1314,7 @@
       {
         id: "duelinggrounds",
         name: "Dueling-Grounds",
+        placeId: "12360882630",
         scripts: [
           {
             name: "Dueling-Grounds",
@@ -1548,7 +1587,7 @@
         <div class="featured-copy">
           <div class="status"><span class="dot"></span>${escapeHtml(featured.status || "Ready")} · ${escapeHtml(featured.version || "v1.0")} · ${featuredIndex + 1}/${scripts.length}</div>
           <h3>LOADER</h3>
-          <p>${escapeHtml(featured.detail)}</p>
+          <p>The same line works in every supported game, so you only need this one</p>
           <div class="meta">${featured.tags.filter((t) => t !== "Murder Mystery 2" && t !== "MM2").map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}</div>
           <div class="code">${escapeHtml(featured.code)}</div>
           <div class="btn-row">
@@ -1557,10 +1596,10 @@
           </div>
         </div>
       `;
-      document.querySelector("#featuredCopy").addEventListener("click", (e) => {
+      document.querySelector("#featuredCopy")?.addEventListener("click", (e) => {
         copyText(featured.code, featured.name, e.currentTarget);
       });
-      document.querySelector("#featuredPreview").addEventListener("click", () => openModal(featured));
+      document.querySelector("#featuredPreview")?.addEventListener("click", () => openModal(featured));
     }
 
     function renderPlaces() {
@@ -1571,13 +1610,19 @@
       }
 
       placeNav.innerHTML = `
-        <button class="chip-btn active" type="button" data-place="all">All</button>
+        <button class="chip-btn active" type="button" data-place="all">All (${scripts.length})</button>
         ${places.map((p) => `<button class="chip-btn" type="button" data-place="${escapeAttr(p.id)}">${escapeHtml(p.name)}</button>`).join("")}
       `;
 
       placeNav.querySelectorAll("[data-place]").forEach((btn) => {
         btn.addEventListener("click", () => {
           activePlace = btn.dataset.place;
+          // Reset category/search filter when picking a specific place so games aren't accidentally hidden
+          if (activePlace !== "all") {
+            activeFilter = "all";
+            searchInput.value = "";
+            document.querySelectorAll(".filters .chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.filter === "all"));
+          }
           placeNav.querySelectorAll("[data-place]").forEach((b) => b.classList.toggle("active", b === btn));
           applyFilters();
         });
@@ -1681,8 +1726,11 @@
       if (e.target === modal) closeModal();
     });
     modalCopy.addEventListener("click", (e) => copyText(currentCopy, modalTitle.textContent, e.currentTarget));
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (e.key === "Escape") {
+        closeModal();
+      }
     });
 
     document.querySelector("#themeBtn").addEventListener("click", () => {
