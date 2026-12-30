@@ -710,40 +710,88 @@
 
     footer {
       padding: 36px 0 48px;
-      text-align: center;
       color: var(--muted);
       font-size: 0.85rem;
     }
 
-    .footer-seq {
+    .footer-rule {
+      height: 1px;
+      background: var(--line);
+      margin-bottom: 24px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.95rem;
     }
 
-    .footer-word {
-      display: inline-block;
-      animation: footerOneByOne 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    .footer-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-2);
+      color: var(--ink);
+      display: inline-grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 0.78rem;
+      font-weight: 800;
     }
 
-    .footer-word.discord {
-      animation-delay: 0.45s;
+    .footer-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    @keyframes footerOneByOne {
-      0%, 100% {
-        opacity: 0.55;
-        transform: translateY(0);
-      }
-      22% {
-        opacity: 1;
-        transform: translateY(-3px);
-      }
-      45% {
-        opacity: 0.85;
-        transform: translateY(0);
-      }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.18s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    .footer-links svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .footer-copy {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.82rem;
     }
 
     /* Floating Controls */
@@ -958,11 +1006,20 @@
   </style>
 </head>
 <body>
+  <!-- Subtle snowfall overlay -->
   <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
+
+  <!-- Sticky pill header -->
   <header class="topbar wrap">
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#home">
-        <span class="brand-mark"><img src="https://raw.githubusercontent.com/KerrHub/Kerrhub.png/refs/heads/main/ee9e294b-1188-4e15-a17d-e98e53669cdb.jpeg" alt="Kerr Hub" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'K'}))" /></span>
+        <span class="brand-mark">
+          <img
+            src="https://raw.githubusercontent.com/KerrHub/Kerrhub.png/refs/heads/main/ee9e294b-1188-4e15-a17d-e98e53669cdb.jpeg"
+            alt="Kerr Hub"
+            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'K'}))"
+          />
+        </span>
         <span>Kerr Hub</span>
       </a>
       <div id="navLinks" class="nav-links">
@@ -995,6 +1052,7 @@
   </header>
 
   <main>
+    <!-- Hero section -->
     <section id="home" class="hero wrap">
       <div class="hero-card card">
         <h1>Kerr Hub</h1>
@@ -1037,6 +1095,7 @@
       </div>
     </section>
 
+    <!-- Featured Loader Carousel -->
     <section id="featured" class="wrap">
       <div class="section-head">
         <h2>KERR HUB</h2>
@@ -1049,6 +1108,7 @@
       <div id="featuredCard" class="featured card"></div>
     </section>
 
+    <!-- Scripts by Place -->
     <section id="places" class="wrap">
       <div class="section-head">
         <h2>Scripts by Place</h2>
@@ -1059,6 +1119,7 @@
       <div id="noResults" class="empty-box hidden">No matching scripts found.</div>
     </section>
 
+    <!-- Top Executors -->
     <section id="downloads" class="wrap">
       <div class="section-head">
         <h2>Top Executors</h2>
@@ -1067,6 +1128,7 @@
       <div id="executorGrid" class="grid-3"></div>
     </section>
 
+    <!-- Discord Community -->
     <section id="discord" class="wrap">
       <div class="section-head">
         <h2>Discord Community</h2>
@@ -1094,16 +1156,35 @@
   </main>
 
   <footer class="wrap">
-    <span class="footer-seq" aria-label="about discord">
-      <span class="footer-word">about</span>
-      <span class="footer-word discord">discord</span>
-    </span>
+    <div class="footer-rule"></div>
+    <div class="footer-top">
+      <a class="footer-brand" href="#home">
+        <span class="footer-mark">
+          <img
+            src="https://raw.githubusercontent.com/KerrHub/Kerrhub.png/refs/heads/main/ee9e294b-1188-4e15-a17d-e98e53669cdb.jpeg"
+            alt="Kerr Hub"
+            onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'K'}))"
+          />
+        </span>
+        <span>Kerr Hub</span>
+      </a>
+      <div class="footer-links">
+        <a href="#places">Places</a>
+        <a href="#downloads">Executors</a>
+        <a href="#discord">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5h.01M15.5 14.5h.01"/><path d="M7.5 6.5a14.5 14.5 0 0 1 9 0l1.5 7.5a9.8 9.8 0 0 1-6 3.5 9.8 9.8 0 0 1-6-3.5l1.5-7.5Z"/><path d="M9 17.5 7.5 21M15 17.5l1.5 3.5"/></svg>
+          <span>Discord</span>
+        </a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2026 Kerr Hub. Not affiliated with Roblox Corporation.</p>
   </footer>
 
+  <!-- Floating controls & toast -->
   <button id="backTop" class="back-top" type="button" aria-label="Back to top">↑</button>
-
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- Preview modal -->
   <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-head">
@@ -1122,6 +1203,7 @@
   </div>
 
   <script>
+    // Directory data
     const places = [
       {
         id: "mm2",
@@ -1266,6 +1348,22 @@
         detail: "Direct download executor for Windows.",
         tags: ["Working", "Windows", "Direct"],
         url: "https://www.xeno.nz/download"
+      },
+      {
+        name: "Arceus X",
+        platform: "Android",
+        status: "Ready",
+        detail: "Android mobile executor with built-in hub support.",
+        tags: ["Android", "Mobile", "Ready"],
+        url: "https://spdmteam.com/"
+      },
+      {
+        name: "Codex",
+        platform: "Android",
+        status: "Ready",
+        detail: "Fast Android executor for mobile Roblox setups.",
+        tags: ["Android", "Mobile", "Fast"],
+        url: "https://codex.lol/"
       }
     ];
 
@@ -1298,6 +1396,8 @@
     let currentCopy = "";
     const BASE_COPIES = 3000;
     let visualTotalCopies = BASE_COPIES;
+
+    // Safe localStorage read for sandboxed iframes
     try {
       const savedCopies = Number(localStorage.getItem("kerrVisualCopies"));
       visualTotalCopies = Number.isFinite(savedCopies) && savedCopies >= BASE_COPIES ? savedCopies : BASE_COPIES;
@@ -1348,11 +1448,12 @@
       try {
         localStorage.setItem("kerrVisualCopies", String(visualTotalCopies));
       } catch {
-        // Ignore storage restrictions in sandboxed previews
+        // Ignore storage restrictions in sandboxed iframes
       }
       totalCopiesVisual.textContent = formatCompactCount(visualTotalCopies);
     }
 
+    // Clipboard copy with execCommand fallback for sandboxed iframes
     async function copyText(text, label, button) {
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1625,6 +1726,7 @@
       });
     }
 
+    // Live invite count fetch with clean fallback for restricted previews
     async function loadDiscordCounts() {
       const membersTag = document.querySelector("#discordMembersTag");
       const onlineTag = document.querySelector("#discordOnlineTag");
